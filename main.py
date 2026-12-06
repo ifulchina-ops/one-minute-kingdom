@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""The Hundred-Play Pitch Jam entry: One-Minute Kingdom.
+"""The Hundred-Play Pitch Jam entry: Lost & Found.
 
-The pitch is exactly four lines (Name, Hook, Core loop, Why replay),
-inside the 120-word / 800-character limits. The judge weighs
-replayability first, so the Why replay line names the concrete thing
-that changes between runs: every kingdom is built in the ruins of
-the last one, so the map itself is the progression.
+Round 2 pitch, rebuilt after round 1 (One-Minute Kingdom) scored
+636308 at rank 159 of 1939. The entries ranked around it share a
+method: a concrete mundane setting with a system twist — a
+cloakroom deduction game, bottled weather, a last laundromat.
+This pitch follows that method with a train station's
+lost-and-found desk: the hook is a specific job, the loop is a
+clue-matching deduction with consequences, and the replay engine
+is the shelf itself — unreturned objects persist, gather stories
+and claimants, and turn early mistakes into late mysteries. The
+pitch stays exactly four lines (Name, Hook, Core loop, Why
+replay) inside the 120-word / 800-character limits.
 
 This program assembles the pitch, checks it against the gate
 (UTF-8 text of 1..800 characters, not only white space) and the
@@ -15,24 +21,25 @@ the supported output locations, then reads it back and verifies it.
 
 import os
 
-NAME = "One-Minute Kingdom"
+NAME = "Lost & Found"
 
 HOOK = (
-    "Build a whole kingdom in sixty seconds, then inherit its ruins "
-    "and build the next one on top."
+    "You run the night desk of a train station's lost-and-found, "
+    "returning one strange object each shift to the passenger who "
+    "needs it most."
 )
 
 CORE_LOOP = (
-    "On a tiny grid you spend a ticking season placing farms, walls "
-    "and wells; every tile you place feeds, floods or defends the "
-    "tiles beside it when the storm hits at the minute's end."
+    "Three objects arrive and three passengers describe what they "
+    "lost; you match them by clues, and every wrong match changes "
+    "who walks in tomorrow night."
 )
 
 WHY_REPLAY = (
-    "Each run starts in the last kingdom's ruins — old walls become "
-    "quarries, drowned farms become lakes — so run fifty is played "
-    "on a map your first forty-nine built, and the goal shifts from "
-    "surviving to leaving ruins worth inheriting."
+    "The shelf remembers: unreturned objects gather dust, stories, "
+    "and new claimants, so by run fifty you are solving mysteries "
+    "your first shifts created — and the station slowly fills with "
+    "a hundred small endings you chose."
 )
 
 LINES = [
@@ -65,10 +72,18 @@ def check_pitch(text):
         if not line[len(label):].strip():
             raise ValueError(f"brief failed: {label} line has no content")
     # The brief wants the hook to be one sentence: exactly one
-    # sentence-ending full stop, at the end.
+    # sentence-ending full stop, at the end, and no other sentence
+    # terminator hiding inside it.
     hook = lines[1][len("Hook:"):].strip()
     if hook.count(".") != 1 or not hook.endswith("."):
         raise ValueError("brief failed: hook is not exactly one sentence")
+    if "!" in hook or "?" in hook:
+        raise ValueError("brief failed: hook carries a second terminator")
+    # The jam is a hundred-play pitch: the replay line must name
+    # the run count it is arguing for, not just promise replay.
+    why = lines[3][len("Why replay:"):].strip().lower()
+    if "run" not in why and "hundred" not in why:
+        raise ValueError("brief failed: replay line names no run count")
     words = len(text.split())
     if words > MAX_WORDS:
         raise ValueError(f"brief failed: {words} words over the {MAX_WORDS} limit")

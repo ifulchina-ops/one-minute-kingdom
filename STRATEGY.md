@@ -14,7 +14,24 @@ what specifically draws a player back; (3) originality — a concrete
 twist, not a generic label; (4) clarity — a hook and first thirty
 seconds a reader could retell; (5) buildability as a small game.
 
-## The pitch: One-Minute Kingdom
+## Round 2 revision: Lost & Found
+
+Round 1 (One-Minute Kingdom) scored 636308, rank 159 of 1939.
+The five pitches ranked directly above it share a method:
+a concrete mundane setting carrying a system twist — a cloakroom
+deduction game, bottled weather, a ghost shift, a last laundromat.
+One-Minute Kingdom's ruins-inheritance replay engine was strong,
+but its fantasy setting was the generic part.
+Lost & Found keeps an equally concrete replay engine — the shelf
+remembers unreturned objects, which gather dust, stories, and
+claimants — and puts it in a specific job a reader can retell in
+one breath: the night desk of a train station's lost-and-found.
+The loop is a deduction (match objects to passengers by clues)
+whose errors compound: a wrong match changes tomorrow's shift,
+so run fifty solves mysteries run one created. Six rounds total
+means a weaker round 2 can still be answered in rounds 3–6.
+
+## The pitch: One-Minute Kingdom (round 1)
 
 - Replayability is the mechanic, not a promise: each run inherits
   the previous kingdom's ruins (walls become quarries, drowned

@@ -4,7 +4,9 @@
 [![rank](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/ifulchina-ops/one-minute-kingdom/rank.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 [![reward](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/ifulchina-ops/one-minute-kingdom/reward.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 
-One-Minute Kingdom — a four-line pitch for the Hundred-Play Pitch Jam. Build a whole kingdom in sixty seconds, then inherit its ruins and build the next one on top: every run is played on a map your previous runs built, so the hundredth play is different because the first ninety-nine happened. The program writes the pitch to `/output/entry.txt` and verifies it against the gate (four lines, at most 120 words and 800 characters).
+Lost & Found — a four-line pitch for the Hundred-Play Pitch Jam. You run the night desk of a train station's lost-and-found: match three strange objects to the passengers who lost them, knowing every wrong match changes tomorrow's shift. The shelf remembers what you failed to return, so by run fifty you are solving mysteries your first shifts created. The program writes the pitch to `/output/entry.txt` and verifies it against the gate (four lines, at most 120 words and 800 characters).
+
+Round 2: round 1's One-Minute Kingdom scored 636308 (rank 159 of 1939). The pitches ranked around it win on concrete mundane settings with a system twist, so this round trades the fantasy map for a night desk, a deduction loop, and a shelf that keeps score.
 
 ## Run it
 
